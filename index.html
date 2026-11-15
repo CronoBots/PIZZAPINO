@@ -224,7 +224,7 @@
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="hero-bg" id="heroBg"></div>
-  <video class="hero-video" id="heroVideo" poster="images/video-poster.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <video class="hero-video" id="heroVideo" poster="images/video-poster.webp" muted loop playsinline webkit-playsinline autoplay preload="none" aria-hidden="true" tabindex="-1"></video>
   <div class="hero-glow" aria-hidden="true"></div>
   <canvas class="embers" id="embers" aria-hidden="true"></canvas>
   <div class="spotlight" id="spot"></div>
@@ -1323,22 +1323,25 @@
     }
     function loadVid(){
       if(v.getAttribute("src")) return;
-      /* iOS n'autorise la lecture en ligne que si la vidéo est bien muette :
-         on force la propriété, l'attribut seul ne suffit pas toujours. */
+      /* iOS n'autorise la lecture en ligne automatique que si la vidéo est
+         muette ET marquée en lecture auto : on force les deux par propriété,
+         les attributs seuls ne suffisent pas toujours. */
       v.muted = true; v.defaultMuted = true; v.setAttribute("muted", "");
-      v.playsInline = true;
+      v.playsInline = true; v.autoplay = true;
       v.src = "media/pino-soiree.mp4";
       /* On arme tout de suite le démarrage au geste : même un appui avant la
          fin du chargement lancera la vidéo. Les écouteurs se retirent dès
          qu'elle tourne. */
       arme();
-      /* Auto-lancement dès que la vidéo est prête. C'est un fond d'ambiance
-         muet et discret, voulu par le restaurant : on le lance toujours sur
-         mobile. La politique du navigateur (éco d'énergie, réglage « lecture
-         auto » de Safari) reste maîtresse — si elle refuse, le geste prend
-         le relais. */
+      /* Auto-lancement : on tente dès les premiers instants exploitables
+         (canplay, souvent plus tôt que loadeddata) puis en secours. C'est un
+         fond d'ambiance muet voulu par le restaurant, on le lance toujours
+         sur mobile ; la politique du navigateur reste maîtresse, et si elle
+         refuse, le geste prend le relais. */
+      v.addEventListener("canplay", essaie, {once:true});
       v.addEventListener("loadeddata", essaie, {once:true});
       v.load();
+      essaie();
     }
     /* On diffère le chargement de la vidéo (2 Mo) après l'affichage de la page pour ne pas ralentir le 1er rendu */
     function kick(){ ('requestIdleCallback' in window) ? requestIdleCallback(loadVid, {timeout:2500}) : setTimeout(loadVid, 1200); }
