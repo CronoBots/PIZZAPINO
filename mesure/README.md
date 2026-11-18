@@ -323,7 +323,7 @@ arrière-plan et son échec est ignoré.
 à la page Facebook : la clé de page `FB_JETON` (avec `instagram_basic`) le lit
 comme `instagram_business_account` — profil, abonnés, trois dernières
 publications, photos (et vidéos des reels quand Meta les fournit) recopiées
-dans le bucket `instagram`, au plus toutes les trois heures. Accès aux données
+dans le bucket `instagram`, au plus une fois par heure. Accès aux données
 Meta à reconfirmer tous les 90 jours (prochaine échéance vers le 30/12/2026 :
 refaire la clé de page). En cas d'échec, secours ci-dessous.
 
@@ -331,7 +331,7 @@ refaire la clé de page). En cas d'échec, secours ci-dessous.
 fichier de données public du module Trustindex (`FLUX_ABONNES`) : profil
 (publications, abonnés, abonnements) et trois dernières publications. Les
 photos sont recopiées dans le bucket public `instagram` et le tout est gardé
-dans `cache_facebook` (clé `instagram`), relu au plus toutes les trois heures.
+dans `cache_facebook` (clé `instagram`), relu au plus une fois par heure.
 Quand ce fichier disparaît, les publications déjà recopiées restent affichées ;
 l'accès Meta (compte Instagram relié à la page Facebook) prendra le relais.
 Le site les affiche avec le même module que Facebook.

@@ -105,7 +105,7 @@ let dernierReleve = 0;
 const FB_JETON = Deno.env.get('FB_JETON') ?? '';
 const GRAPH = 'https://graph.facebook.com/v21.0';
 const FB_PAGE_PROFIL = '100064486855231';
-const FRAICHEUR_FB = 3 * 3600_000;
+const FRAICHEUR_FB = 1 * 3600_000;   // publications FB/IG : relue au plus une fois par heure
 const MAX_PUBLICATIONS = 3;   // les trois dernières ; les fichiers des plus anciennes sont effacés
 let fbEnCours: Promise<unknown> | null = null;
 
@@ -528,7 +528,7 @@ function nettoieTexte(v: string, max: number): string {
   return String(v).replace(/[\x00-\x09\x0b-\x1f<>]/g, ' ').replace(/[ \t]+/g, ' ').trim().slice(0, max);
 }
 
-/** Le contenu à jour, en relisant Facebook si la mémoire a plus de 3 heures.
+/** Le contenu à jour, en relisant Facebook si la mémoire a plus d’une heure.
     Sans mémoire du tout, on attend la lecture ; sinon on sert l'ancienne
     version tout de suite et l'on rafraîchit en arrière-plan. */
 async function contenuFacebook(attendre = false): Promise<any> {
