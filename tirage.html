@@ -5,113 +5,102 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0b0a">
 <meta name="robots" content="noindex,nofollow">
-<title>Tirage au sort — Pizzeria Pino</title>
-<meta name="description" content="Outil de tirage au sort des concours de la Pizzeria Pino.">
+<title>Présélection & tirage — Pizzeria Pino</title>
+<meta name="description" content="Outil interne de vérification des participations et de tirage au sort Pizzeria Pino.">
 <link rel="icon" href="/favicon.ico">
 <style>
-:root{color-scheme:dark;--bg:#0d0b0a;--panel:#171310;--panel2:#211a15;--line:#3a2b20;--gold:#d8a85e;--gold2:#f2d39b;--cream:#f6eee3;--muted:#b7a99a;--green:#9dc6a5}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#49301d 0,transparent 48%),var(--bg);color:var(--cream);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,textarea{font:inherit}button{cursor:pointer}.shell{width:min(920px,100%);margin:auto;padding:28px 20px 60px}.top{text-align:center;padding:18px 0 28px}.mark{width:64px;height:64px;border:1px solid #8e6537;border-radius:50%;display:grid;place-items:center;margin:0 auto 15px;color:var(--gold2);font-size:27px;box-shadow:0 0 35px #d8a85e20}.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:750}.top h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(34px,7vw,54px);line-height:1.05;margin:10px 0}.top p{color:var(--muted);margin:10px auto 0;max-width:530px}.card{background:linear-gradient(145deg,#1d1814,#14110f);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 60px #0005;margin:18px 0}.step{display:flex;align-items:center;gap:12px;margin:0 0 15px}.num{width:29px;height:29px;flex:none;border-radius:50%;display:grid;place-items:center;background:#3a2919;color:var(--gold2);font-weight:800;font-size:13px}.step h2{font-size:18px;margin:0;font-weight:700}.hint{font-size:13px;color:var(--muted);margin:0 0 13px}.field{width:100%;border:1px solid #49382a;border-radius:12px;background:#0e0c0b;color:var(--cream);padding:14px;outline:none}.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8a85e1c}textarea.field{min-height:190px;resize:vertical;line-height:1.55}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.file{display:inline-flex;align-items:center;gap:9px;border:1px solid #59432e;border-radius:11px;padding:10px 14px;color:var(--gold2);font-size:13px;font-weight:650}.file input{max-width:190px;color:var(--muted);font-size:12px}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.stat{background:#0e0c0b;border:1px solid #382b21;border-radius:10px;padding:9px 13px;color:var(--muted);font-size:13px}.stat strong{color:var(--cream);font-size:16px;margin-right:5px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:12px;padding:13px 19px;font-weight:800;transition:transform .15s,filter .15s}.btn:active{transform:scale(.98)}.primary{background:linear-gradient(135deg,#f0d19a,#c28a43);color:#21150a;box-shadow:0 8px 24px #d8a85e25}.secondary{background:#2b2119;color:var(--cream);border:1px solid #55402c}.btn:disabled{opacity:.4;cursor:not-allowed}.note{font-size:12px;color:#a99b8c;margin-top:12px}.error{color:#ffb1a5;font-size:13px;margin-top:10px;min-height:20px}.results{display:none}.results.show{display:block}.winner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.winner{border:1px solid #76552f;background:linear-gradient(145deg,#302317,#1b1510);border-radius:15px;padding:18px 12px;text-align:center;min-width:0}.winner small{display:block;color:var(--gold);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}.winner strong{display:block;font:clamp(16px,3vw,23px) Georgia,serif;overflow-wrap:anywhere;margin-top:8px;color:var(--gold2)}.winner .crown{font-size:22px;margin-bottom:5px}.proof{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px}.footer{text-align:center;color:#88796a;font-size:12px;margin-top:30px}.footer a{color:var(--gold2);text-decoration:none}.confetti{animation:pop .55s ease both}@keyframes pop{0%{transform:translateY(12px) scale(.92);opacity:0}100%{transform:none;opacity:1}}@media(max-width:560px){.shell{padding:18px 14px 40px}.winner-grid{grid-template-columns:1fr}.winner{display:flex;align-items:center;gap:12px;text-align:left;padding:13px 16px}.winner .crown{margin:0}.winner strong{margin:0 0 0 auto}.winner small{margin-right:auto}.actions .btn{width:100%}.row .file{width:100%;justify-content:space-between}}
-@media print{body{background:#fff;color:#111}.shell{padding:0}.top p,.card:not(.results),.footer,.actions{display:none!important}.card.results{display:block!important;background:#fff;color:#111;border:1px solid #ccc;box-shadow:none}.winner{background:#fff;color:#111;border-color:#aaa}.winner strong,.winner small,.proof{color:#111}}
+:root{color-scheme:dark;--bg:#0d0b0a;--panel:#171310;--panel2:#211a15;--line:#3a2b20;--gold:#d8a85e;--gold2:#f2d39b;--cream:#f6eee3;--muted:#b7a99a;--red:#a9271d;--green:#9dc6a5;--bad:#e59a8e}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#49301d 0,transparent 48%),var(--bg);color:var(--cream);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.shell{width:min(1180px,100%);margin:auto;padding:24px 22px 60px}.top{text-align:center;padding:15px 0 25px}.brand{display:inline-flex;align-items:center;gap:10px;color:var(--gold2);font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:12px}.brand-mark{width:34px;height:34px;border:1px solid #8e6537;border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-size:17px}.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:750}.top h1{font:500 clamp(32px,5vw,48px)/1.08 Georgia,serif;margin:13px 0 8px}.top p{color:var(--muted);margin:0 auto;max-width:680px}.contest{margin:18px auto 0;max-width:850px;padding:13px 18px;border:1px solid #6b3026;border-radius:13px;background:linear-gradient(110deg,#3b1713,#21130f);color:#f5ded0}.contest strong{color:var(--gold2)}.card{background:linear-gradient(145deg,#1d1814,#14110f);border:1px solid var(--line);border-radius:18px;padding:clamp(17px,3vw,26px);box-shadow:0 18px 60px #0005;margin:16px 0}.step{display:flex;align-items:center;gap:11px;margin:0 0 13px}.num{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:#3a2919;color:var(--gold2);font-weight:800;font-size:13px}.step h2{font-size:18px;margin:0}.hint{font-size:13px;color:var(--muted);margin:0 0 13px}.field{width:100%;border:1px solid #49382a;border-radius:11px;background:#0e0c0b;color:var(--cream);padding:12px;outline:none}.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8a85e1c}textarea.field{min-height:100px;resize:vertical}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.file{display:inline-flex;align-items:center;gap:9px;border:1px solid #59432e;border-radius:10px;padding:9px 12px;color:var(--gold2);font-size:13px;font-weight:650}.file input{max-width:210px;color:var(--muted);font-size:12px}.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:800;transition:filter .15s,transform .15s}.btn:active{transform:scale(.985)}.primary{background:linear-gradient(135deg,#f0d19a,#c28a43);color:#21150a}.secondary{background:#2b2119;color:var(--cream);border:1px solid #55402c}.danger{background:#351916;color:#f0b5a9;border:1px solid #69332b}.btn:disabled{opacity:.4;cursor:not-allowed}.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.stat{background:#0e0c0b;border:1px solid #382b21;border-radius:10px;padding:8px 12px;color:var(--muted);font-size:12px}.stat strong{color:var(--cream);font-size:17px;margin-right:4px}.criteria{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.criterion{padding:11px;border:1px solid #49382a;border-radius:11px;background:#100d0b;font-size:12px;color:var(--muted)}.criterion b{display:block;color:var(--cream);font-size:13px;margin-bottom:3px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0}.toolbar .field{max-width:310px}.table-wrap{overflow-x:auto;border:1px solid #382b21;border-radius:12px}table{width:100%;border-collapse:collapse;min-width:800px}th,td{padding:11px 10px;text-align:left;border-bottom:1px solid #30251d;font-size:12px}th{color:var(--gold2);font-size:11px;letter-spacing:.04em;background:#211912;position:sticky;top:0}td.name{font-weight:700;color:var(--cream);min-width:180px}td.center,th.center{text-align:center}tr:last-child td{border-bottom:0}tr.ineligible{opacity:.66}.check{width:18px;height:18px;accent-color:#c9954d;cursor:pointer}.status{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:800;white-space:nowrap}.ok{background:#1d3324;color:#a8d7b1}.no{background:#3a211d;color:#e8a79a}.empty{padding:24px;text-align:center;color:var(--muted);font-size:13px}.mobile-list{display:none}.error{color:#ffb1a5;font-size:13px;margin-top:9px;min-height:18px}.note{font-size:12px;color:#a99b8c;margin-top:10px}.results{display:none}.results.show{display:block}.winner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:17px}.winner{border:1px solid #76552f;background:linear-gradient(145deg,#302317,#1b1510);border-radius:14px;padding:18px 12px;text-align:center}.winner small{display:block;color:var(--gold);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:800}.winner strong{display:block;font:clamp(17px,2.5vw,23px) Georgia,serif;overflow-wrap:anywhere;margin-top:7px;color:var(--gold2)}.proof{margin-top:15px;border-top:1px solid var(--line);padding-top:13px;color:var(--muted);font-size:12px}.footer{text-align:center;color:#88796a;font-size:12px;margin-top:26px}.footer a{color:var(--gold2);text-decoration:none}@media(max-width:760px){.shell{padding:15px 12px 40px}.criteria{grid-template-columns:repeat(2,1fr)}.table-wrap{display:none}.mobile-list{display:grid;gap:10px}.person{background:#100d0b;border:1px solid #382b21;border-radius:12px;padding:12px}.person-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}.person-name{font-weight:750;overflow-wrap:anywhere}.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.checks label{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}.winner-grid{grid-template-columns:1fr}.winner{display:flex;justify-content:space-between;align-items:center;text-align:left}.winner strong{margin:0}.toolbar .field{max-width:none;flex:1;min-width:160px}.actions .btn{flex:1}}@media print{body{background:#fff;color:#111}.shell{padding:0}.top p,.contest,.card:not(.results),.footer,.actions{display:none!important}.card.results{display:block!important;background:#fff;color:#111;border:1px solid #ccc;box-shadow:none}.winner{background:#fff;color:#111;border-color:#aaa}.winner strong,.winner small,.proof{color:#111}}
 </style>
 </head>
 <body>
 <main class="shell">
 <header class="top">
-  <div class="mark" aria-hidden="true">✦</div>
-  <div class="eyebrow">Pizzeria Pino · Nandrin</div>
-  <h1>Le grand tirage</h1>
-  <p>Le moment de découvrir les heureux gagnants de notre concours Facebook.</p>
+  <div class="brand"><span class="brand-mark">✦</span> Pizzeria Pino · Nandrin</div>
+  <div class="eyebrow" style="margin-top:15px">Concours La Pino Winter</div>
+  <h1>Présélection des participants</h1>
+  <p>Vérifie les conditions depuis ton ordinateur, puis lance le tirage parmi les personnes déclarées conformes.</p>
+  <div class="contest"><strong>Les 3 lots :</strong> 1 table + 2 bouteilles de champagne · bon de 100 € · bon de 50 €</div>
 </header>
 
-<section class="card" aria-labelledby="participants-title">
-  <div class="step"><span class="num">1</span><h2 id="participants-title">Importer les participants</h2></div>
-  <p class="hint">Colle les noms ou pseudos des participants, avec <strong>une personne par ligne</strong>. Tu peux aussi importer un fichier .txt ou .csv.</p>
-  <textarea id="entries" class="field" placeholder="Exemple :&#10;@marie_dupont&#10;Jean Martin&#10;@lucas23&#10;Sophie"></textarea>
-  <div class="row" style="margin-top:12px">
-    <label class="file">Importer un fichier <input id="file" type="file" accept=".txt,.csv,text/plain,text/csv"></label>
-    <button class="btn secondary" id="clear" type="button">Effacer la liste</button>
+<section class="card">
+  <div class="step"><span class="num">1</span><h2>Importer les participants</h2></div>
+  <p class="hint">Colle les noms ou pseudos récupérés dans les commentaires Facebook, un participant par ligne, ou importe un fichier TXT/CSV.</p>
+  <textarea id="entries" class="field" placeholder="Exemple :&#10;Marie Dupont&#10;@jean_martin&#10;Lucas"></textarea>
+  <div class="row" style="margin-top:11px">
+    <label class="file">Importer TXT / CSV <input id="file" type="file" accept=".txt,.csv,text/plain,text/csv"></label>
+    <button class="btn secondary" id="add" type="button">Ajouter à la liste</button>
+    <button class="btn secondary" id="clearInput" type="button">Vider le texte</button>
   </div>
-  <div class="stats" aria-live="polite">
-    <div class="stat"><strong id="count">0</strong> participants uniques</div>
-    <div class="stat"><strong id="duplicates">0</strong> doublons écartés</div>
-  </div>
-  <p class="note">Astuce : copie les noms depuis les commentaires Facebook et colle-les ici. Les doublons sont automatiquement supprimés. Les données restent dans ton navigateur.</p>
+  <div class="stats"><div class="stat"><strong id="count">0</strong> participants importés</div><div class="stat"><strong id="duplicates">0</strong> doublons écartés</div><div class="stat"><strong id="eligibleCount">0</strong> conformes</div></div>
+  <p class="note">Les doublons de noms/pseudos sont fusionnés. Si plusieurs personnes ont exactement le même nom, vérifie leur profil Facebook avant de les considérer comme une seule personne.</p>
   <div class="error" id="error" role="alert"></div>
 </section>
 
 <section class="card">
-  <div class="step"><span class="num">2</span><h2>Effectuer le tirage</h2></div>
-  <p class="hint">Le tirage sélectionnera trois personnes différentes au hasard parmi la liste importée.</p>
-  <div class="row"><div class="stat"><strong>3</strong> gagnants à désigner</div><div class="stat">1 chance par personne</div></div>
+  <div class="step"><span class="num">2</span><h2>Vérifier les conditions sur Facebook</h2></div>
+  <p class="hint">Sur ton PC, garde la publication Facebook ouverte dans un autre onglet. Pour chaque participant, coche uniquement les critères que tu as réellement vérifiés.</p>
+  <div class="criteria">
+    <div class="criterion"><b>♥ Publication aimée</b>Vérifier la réaction sur la publication.</div>
+    <div class="criterion"><b>＋ Page suivie</b>Vérifier que la personne suit Pizzeria Pino.</div>
+    <div class="criterion"><b>↗ Publication partagée</b>Vérifier le partage demandé.</div>
+    <div class="criterion"><b>＠ 3 personnes identifiées</b>Vérifier trois identifications dans le commentaire.</div>
+  </div>
+  <div class="toolbar">
+    <input id="search" class="field" type="search" placeholder="Rechercher un nom ou pseudo…">
+    <select id="filter" class="field" style="max-width:210px"><option value="all">Tous les participants</option><option value="eligible">Conformes uniquement</option><option value="pending">À vérifier / incomplets</option></select>
+    <button class="btn secondary" id="export" type="button">Exporter les conformes</button>
+  </div>
+  <div class="table-wrap">
+    <table><thead><tr><th>Participant</th><th class="center">A aimé</th><th class="center">Suit la page</th><th class="center">A partagé</th><th class="center">3 personnes</th><th>État</th></tr></thead><tbody id="tbody"></tbody></table>
+    <div class="empty" id="empty">Importe les participants pour commencer la vérification.</div>
+  </div>
+  <div class="mobile-list" id="mobileList"></div>
+  <p class="note">Une personne est conforme uniquement si les quatre cases sont cochées. Les vérifications sont manuelles : cette page ne lit pas les données privées de Facebook et ne vérifie pas automatiquement les likes, abonnements ou partages.</p>
+</section>
+
+<section class="card">
+  <div class="step"><span class="num">3</span><h2>Lancer le tirage officiel</h2></div>
+  <p class="hint">Seuls les participants ayant les quatre critères validés entreront dans le tirage. Chaque personne ne dispose que d'une seule chance.</p>
+  <div class="stats"><div class="stat"><strong id="readyCount">0</strong> personnes dans le tirage</div><div class="stat">3 gagnants distincts</div></div>
   <div class="actions"><button class="btn primary" id="draw" type="button" disabled>Lancer le tirage au sort</button></div>
+  <div class="error" id="drawError" role="alert"></div>
 </section>
 
 <section class="card results" id="results" aria-live="polite">
-  <div class="eyebrow">Pizzeria Pino · Résultat officiel</div>
+  <div class="eyebrow">Pizzeria Pino · Résultat du concours</div>
   <h2 style="font:500 30px Georgia,serif;margin:7px 0">Félicitations aux gagnants !</h2>
   <p class="hint" id="summary"></p>
   <div class="winner-grid" id="winnerGrid"></div>
   <div class="proof" id="proof"></div>
-  <div class="actions">
-    <button class="btn primary" id="download" type="button">Télécharger la preuve</button>
-    <button class="btn secondary" id="print" type="button">Imprimer le résultat</button>
-    <button class="btn secondary" id="again" type="button">Nouveau tirage</button>
-  </div>
+  <div class="actions"><button class="btn primary" id="download" type="button">Télécharger la preuve</button><button class="btn secondary" id="print" type="button">Imprimer</button></div>
 </section>
-
-<footer class="footer">Un tirage organisé par <a href="https://pizzeriapino.be/">Pizzeria Pino</a> · <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></footer>
+<footer class="footer">Outil interne · <a href="https://pizzeriapino.be/">Pizzeria Pino</a></footer>
 </main>
 <script>
 (function(){
  const $=id=>document.getElementById(id);
- const textarea=$('entries');let participants=[],lastDraw=null;
- function clean(value){return value.replace(/^\uFEFF/,'').trim().replace(/^["']|["']$/g,'').trim()}
- function parse(raw){
-   const lines=raw.split(/\r?\n/).map(clean).filter(Boolean);
-   const names=lines.map(line=>{
-     // CSV : use first column; ignore a conventional header row.
-     const first=(line.match(/(?:^|,)(?:"([^"]*)"|([^,]*))/)||[]);
-     let value=(first[1]!==undefined?first[1]:first[2]||line).trim();
-     if(/^(participant|nom|name|pseudo|username|utilisateur)$/i.test(value))return '';
-     return value.replace(/^@/,'@').trim();
-   }).filter(Boolean);
-   const seen=new Set(),unique=[];
-   for(const name of names){const key=name.normalize('NFKC').toLocaleLowerCase('fr').replace(/\s+/g,' ');if(!seen.has(key)){seen.add(key);unique.push(name)}}
-   return {unique,duplicates:names.length-unique.length};
- }
- function refresh(){
-   const parsed=parse(textarea.value);participants=parsed.unique;
-   $('count').textContent=participants.length;$('duplicates').textContent=parsed.duplicates;
-   $('draw').disabled=participants.length<3;
-   $('error').textContent=textarea.value.trim()&&participants.length<3?'Il faut au moins 3 participants différents pour désigner 3 gagnants.':'';
- }
- textarea.addEventListener('input',refresh);
- $('clear').addEventListener('click',()=>{textarea.value='';lastDraw=null;$('results').classList.remove('show');refresh()});
- $('file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{textarea.value=await file.text();refresh()}catch(err){$('error').textContent='Impossible de lire ce fichier.'}e.target.value=''});
- function randomIndex(max){
-   if(window.crypto&&crypto.getRandomValues){const range=0x100000000,limit=range-(range%max),buf=new Uint32Array(1);do{crypto.getRandomValues(buf)}while(buf[0]>=limit);return buf[0]%max}
-   return Math.floor(Math.random()*max);
- }
- $('draw').addEventListener('click',()=>{
-   refresh();if(participants.length<3)return;
-   const pool=participants.slice(),winners=[];
-   for(let i=0;i<3;i++){const index=randomIndex(pool.length);winners.push(pool.splice(index,1)[0])}
-   lastDraw={date:new Date().toISOString(),eligible:participants.length,winners};
-   $('winnerGrid').innerHTML=winners.map((name,i)=>'<div class="winner confetti"><span class="crown">✦</span><div><small>Gagnant n° '+(i+1)+'</small><strong></strong></div></div>').join('');
-   [...$('winnerGrid').querySelectorAll('strong')].forEach((el,i)=>el.textContent=winners[i]);
-   $('summary').textContent='Trois gagnants tirés au sort parmi '+participants.length+' participants uniques.';
-   $('proof').textContent='Tirage effectué le '+new Date(lastDraw.date).toLocaleString('fr-BE',{dateStyle:'long',timeStyle:'short'})+' · '+participants.length+' participants éligibles · Aucun doublon conservé.';
-   $('results').classList.add('show');$('results').scrollIntoView({behavior:'smooth',block:'start'});
- });
- $('download').addEventListener('click',()=>{
-   if(!lastDraw)return;
-   const content=['PIZZERIA PINO — PREUVE DE TIRAGE','Date : '+new Date(lastDraw.date).toLocaleString('fr-BE'),'Participants uniques : '+lastDraw.eligible,'','GAGNANTS',...lastDraw.winners.map((name,i)=>(i+1)+'. '+name),'','Tirage réalisé localement dans le navigateur.'].join('\n');
-   const blob=new Blob([content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pizzeria-pino-tirage-'+lastDraw.date.slice(0,10)+'.txt';a.click();URL.revokeObjectURL(url);
- });
+ let people=[],duplicates=0,lastDraw=null;
+ const criteria=['like','follow','share','tags'];
+ const labels={like:'A aimé la publication',follow:'Suit la page',share:'A partagé',tags:'A identifié 3 personnes'};
+ function key(s){return s.normalize('NFKC').toLocaleLowerCase('fr').replace(/^@/,'').replace(/\s+/g,' ').trim()}
+ function parse(raw){return raw.split(/\r?\n/).map(s=>s.trim().replace(/^\uFEFF/,'').replace(/^["']|["']$/g,'').trim()).filter(Boolean).filter(s=>! /^(participant|nom|name|pseudo|username|utilisateur)$/i.test(s))}
+ function isEligible(p){return criteria.every(k=>p[k])}
+ function addPeople(){const names=parse($('entries').value);let added=0;for(const name of names){const k=key(name);if(!people.some(p=>key(p.name)===k)){people.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),name,like:false,follow:false,share:false,tags:false});added++}else duplicates++} $('entries').value='';$('error').textContent=names.length&&!added?'Aucun nouveau participant : tous les noms étaient déjà présents.':'';lastDraw=null;$('results').classList.remove('show');render()}
+ function setCriterion(id,criterion,value){const p=people.find(x=>x.id===id);if(!p)return;p[criterion]=value;lastDraw=null;$('results').classList.remove('show');render()}
+ function personHTML(p){const ok=isEligible(p);return '<div class="person"><div class="person-head"><span class="person-name"></span><span class="status '+(ok?'ok':'no')+'">'+(ok?'Conforme':'À vérifier')+'</span></div><div class="checks">'+criteria.map(c=>'<label><input class="check" type="checkbox" data-id="'+encodeURIComponent(p.id)+'" data-criterion="'+c+'" '+(p[c]?'checked':'')+'> '+labels[c]+'</label>').join('')+'</div></div>'}
+ function render(){const q=$('search').value.toLocaleLowerCase('fr').trim(),filter=$('filter').value;const filtered=people.filter(p=>(!q||p.name.toLocaleLowerCase('fr').includes(q))&&(filter==='all'||(filter==='eligible'?isEligible(p):!isEligible(p))));$('count').textContent=people.length;$('duplicates').textContent=duplicates;$('eligibleCount').textContent=people.filter(isEligible).length;$('readyCount').textContent=people.filter(isEligible).length;$('draw').disabled=people.filter(isEligible).length<3;$('tbody').innerHTML=filtered.map(p=>'<tr class="'+(isEligible(p)?'':'ineligible')+'"><td class="name"></td>'+criteria.map(c=>'<td class="center"><input class="check" type="checkbox" data-id="'+encodeURIComponent(p.id)+'" data-criterion="'+c+'" '+(p[c]?'checked':'')+' aria-label="'+labels[c]+'"></td>').join('')+'<td><span class="status '+(isEligible(p)?'ok':'no')+'">'+(isEligible(p)?'Conforme':'Incomplet')+'</span></td></tr>').join('');[...$('tbody').querySelectorAll('tr')].forEach((tr,i)=>{const cell=tr.querySelector('.name');if(cell)cell.textContent=filtered[i].name});$('mobileList').innerHTML=filtered.map(personHTML).join('');[...$('mobileList').querySelectorAll('.person')].forEach((el,i)=>{el.querySelector('.person-name').textContent=filtered[i].name});$('empty').style.display=filtered.length?'none':'block';$('empty').textContent=people.length?'Aucun résultat pour ce filtre.':'Importe les participants pour commencer la vérification.'}
+ function handleChecks(e){const t=e.target;if(t.matches('input[data-criterion]'))setCriterion(decodeURIComponent(t.dataset.id),t.dataset.criterion,t.checked)}
+ $('add').addEventListener('click',addPeople);$('clearInput').addEventListener('click',()=>$('entries').value='');$('entries').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')addPeople()});
+ $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{$('entries').value=await f.text();addPeople()}catch(err){$('error').textContent='Impossible de lire ce fichier.'}e.target.value=''});
+ $('tbody').addEventListener('change',handleChecks);$('mobileList').addEventListener('change',handleChecks);$('search').addEventListener('input',render);$('filter').addEventListener('change',render);
+ $('export').addEventListener('click',()=>{const rows=people.filter(isEligible);if(!rows.length){$('error').textContent='Aucun participant conforme à exporter.';return}const csv=['Participant',...rows.map(p=>'"'+p.name.replace(/"/g,'""')+'"')].join('\r\n');downloadFile(csv,'pino-participants-conformes.csv','text/csv;charset=utf-8')});
+ function downloadFile(content,name,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+ function randomIndex(max){if(window.crypto&&crypto.getRandomValues){const range=0x100000000,limit=range-range%max,buf=new Uint32Array(1);do{crypto.getRandomValues(buf)}while(buf[0]>=limit);return buf[0]%max}return Math.floor(Math.random()*max)}
+ $('draw').addEventListener('click',()=>{const eligible=people.filter(isEligible);if(eligible.length<3){$('drawError').textContent='Il faut au moins trois participants conformes.';return}const pool=eligible.slice(),winners=[];for(let i=0;i<3;i++)winners.push(pool.splice(randomIndex(pool.length),1)[0]);lastDraw={date:new Date().toISOString(),eligible:eligible.length,winners:winners.map(p=>p.name)};$('winnerGrid').innerHTML=winners.map((p,i)=>'<div class="winner"><div><small>'+(i+1)+'e prix · '+['Table + 2 bouteilles de champagne','Bon d’achat de 100 €','Bon d’achat de 50 €'][i]+'</small><strong></strong></div></div>').join('');[...$('winnerGrid').querySelectorAll('strong')].forEach((el,i)=>el.textContent=winners[i].name);$('summary').textContent='Trois gagnants distincts tirés au sort parmi '+eligible.length+' participants dont les quatre conditions ont été validées.';$('proof').textContent='Tirage : '+new Date(lastDraw.date).toLocaleString('fr-BE',{dateStyle:'long',timeStyle:'short'})+' · '+eligible.length+' participants conformes. La présélection a été validée manuellement.';$('results').classList.add('show');$('results').scrollIntoView({behavior:'smooth',block:'start'});$('drawError').textContent=''});
+ $('download').addEventListener('click',()=>{if(!lastDraw)return;downloadFile(['PIZZERIA PINO — PREUVE DE TIRAGE LA PINO WINTER','Date : '+new Date(lastDraw.date).toLocaleString('fr-BE'),'Participants conformes : '+lastDraw.eligible,'','GAGNANTS',...lastDraw.winners.map((n,i)=>(i+1)+'. '+n),'','Les quatre conditions de participation ont été validées manuellement avant le tirage.'].join('\n'),'pizzeria-pino-tirage-'+lastDraw.date.slice(0,10)+'.txt','text/plain;charset=utf-8')});
  $('print').addEventListener('click',()=>window.print());
- $('again').addEventListener('click',()=>{$('results').classList.remove('show');$('results').scrollIntoView({behavior:'smooth',block:'start'})});
- refresh();
+ render();
 })();
 </script>
 </body>
