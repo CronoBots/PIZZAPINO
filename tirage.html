@@ -25,21 +25,21 @@
 
 <section class="card">
   <div class="step"><span class="num">1</span><h2>Importer les participants</h2></div>
-  <p class="hint">Colle les noms ou pseudos récupérés dans les commentaires Facebook, un participant par ligne, ou importe un fichier TXT/CSV.</p>
-  <textarea id="entries" class="field" placeholder="Exemple :&#10;Marie Dupont&#10;@jean_martin&#10;Lucas"></textarea>
+  <p class="hint">Colle les participants ou un export TXT/CSV autorisé. Format conseillé : auteur;commentaire. Les auteurs sont extraits du fichier et le texte du commentaire sert à pré-détecter trois identifications.</p>
+  <textarea id="entries" class="field" placeholder="Auteur;commentaire&#10;Marie Dupont;Je participe @Julie @Paul @Léa"></textarea>
   <div class="row" style="margin-top:11px">
     <label class="file">Importer TXT / CSV <input id="file" type="file" accept=".txt,.csv,text/plain,text/csv"></label>
     <button class="btn secondary" id="add" type="button">Ajouter à la liste</button>
     <button class="btn secondary" id="clearInput" type="button">Vider le texte</button>
   </div>
   <div class="stats"><div class="stat"><strong id="count">0</strong> participants importés</div><div class="stat"><strong id="duplicates">0</strong> doublons écartés</div><div class="stat"><strong id="eligibleCount">0</strong> conformes</div></div>
-  <p class="note">Les doublons de noms/pseudos sont fusionnés. Si plusieurs personnes ont exactement le même nom, vérifie leur profil Facebook avant de les considérer comme une seule personne.</p>
+  <p class="note">Les doublons de noms/pseudos sont fusionnés. Le fichier est traité directement dans ton navigateur, sans envoi à un serveur. Sans auteur dans le fichier, l’outil ne peut pas retrouver les participants.</p>
   <div class="error" id="error" role="alert"></div>
 </section>
 
 <section class="card">
   <div class="step"><span class="num">2</span><h2>Vérifier les conditions sur Facebook</h2></div>
-  <p class="hint">Sur ton PC, garde la publication Facebook ouverte dans un autre onglet. Pour chaque participant, coche uniquement les critères que tu as réellement vérifiés.</p>
+  <p class="hint">Les identifications sont pré-analysées à partir du texte importé, si le commentaire complet est présent. Les likes, abonnements et partages doivent être vérifiés manuellement.</p>
   <div class="criteria">
     <div class="criterion"><b>♥ Publication aimée</b>Vérifier la réaction sur la publication.</div>
     <div class="criterion"><b>＋ Page suivie</b>Vérifier que la personne suit Pizzeria Pino.</div>
@@ -84,12 +84,48 @@
  const criteria=['like','follow','share','tags'];
  const labels={like:'A aimé la publication',follow:'Suit la page',share:'A partagé',tags:'A identifié 3 personnes'};
  function key(s){return s.normalize('NFKC').toLocaleLowerCase('fr').replace(/^@/,'').replace(/\s+/g,' ').trim()}
- function parse(raw){return raw.split(/\r?\n/).map(s=>s.trim().replace(/^\uFEFF/,'').replace(/^["']|["']$/g,'').trim()).filter(Boolean).filter(s=>! /^(participant|nom|name|pseudo|username|utilisateur)$/i.test(s))}
+ function parseRows(raw){
+   const lines=raw.replace(/^\uFEFF/,'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+   const rows=[];
+   for(const line of lines){
+     if(/^(participant|nom|name|pseudo|username|utilisateur|author|from)[;,\t]/i.test(line))continue;
+     let cells;
+     if(line.includes(';')) cells=line.split(';');
+     else if(line.includes('\t')) cells=line.split('\t');
+     else if(line.includes(',')) cells=line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/);
+     else cells=[line];
+     cells=cells.map(s=>s.trim().replace(/^["']|["']$/g,'').trim());
+     const name=cells[0]||'';
+     const message=cells.length>1?cells.slice(1).join(' '):'';
+     if(name)rows.push({name,message});
+   }
+   return rows;
+ }
+ function countTags(message){
+   const mentions=message.match(/@[\p{L}\p{N}._-]+/gu)||[];
+   return new Set(mentions.map(key)).size;
+ }
  function isEligible(p){return criteria.every(k=>p[k])}
- function addPeople(){const names=parse($('entries').value);let added=0;for(const name of names){const k=key(name);if(!people.some(p=>key(p.name)===k)){people.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),name,like:false,follow:false,share:false,tags:false});added++}else duplicates++} $('entries').value='';$('error').textContent=names.length&&!added?'Aucun nouveau participant : tous les noms étaient déjà présents.':'';lastDraw=null;$('results').classList.remove('show');render()}
+ function addPeople(){
+   const rows=parseRows($('entries').value);let added=0,updated=0;
+   for(const row of rows){
+     const k=key(row.name);let p=people.find(x=>key(x.name)===k);
+     const tags=countTags(row.message)>=3;
+     if(!p){
+       p={id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),name:row.name,like:false,follow:false,share:false,tags:tags,message:row.message};
+       people.push(p);added++;
+     }else{
+       duplicates++;
+       if(row.message){p.message=row.message;p.tags=tags;updated++;}
+     }
+   }
+   $('entries').value='';
+   $('error').textContent=rows.length&&!added&&!updated?'Aucun nouveau commentaire : les auteurs étaient déjà présents.':(added+' participant(s) ajouté(s), '+updated+' commentaire(s) actualisé(s).');
+   lastDraw=null;$('results').classList.remove('show');render();
+ }
  function setCriterion(id,criterion,value){const p=people.find(x=>x.id===id);if(!p)return;p[criterion]=value;lastDraw=null;$('results').classList.remove('show');render()}
- function personHTML(p){const ok=isEligible(p);return '<div class="person"><div class="person-head"><span class="person-name"></span><span class="status '+(ok?'ok':'no')+'">'+(ok?'Conforme':'À vérifier')+'</span></div><div class="checks">'+criteria.map(c=>'<label><input class="check" type="checkbox" data-id="'+encodeURIComponent(p.id)+'" data-criterion="'+c+'" '+(p[c]?'checked':'')+'> '+labels[c]+'</label>').join('')+'</div></div>'}
- function render(){const q=$('search').value.toLocaleLowerCase('fr').trim(),filter=$('filter').value;const filtered=people.filter(p=>(!q||p.name.toLocaleLowerCase('fr').includes(q))&&(filter==='all'||(filter==='eligible'?isEligible(p):!isEligible(p))));$('count').textContent=people.length;$('duplicates').textContent=duplicates;$('eligibleCount').textContent=people.filter(isEligible).length;$('readyCount').textContent=people.filter(isEligible).length;$('draw').disabled=people.filter(isEligible).length<3;$('tbody').innerHTML=filtered.map(p=>'<tr class="'+(isEligible(p)?'':'ineligible')+'"><td class="name"></td>'+criteria.map(c=>'<td class="center"><input class="check" type="checkbox" data-id="'+encodeURIComponent(p.id)+'" data-criterion="'+c+'" '+(p[c]?'checked':'')+' aria-label="'+labels[c]+'"></td>').join('')+'<td><span class="status '+(isEligible(p)?'ok':'no')+'">'+(isEligible(p)?'Conforme':'Incomplet')+'</span></td></tr>').join('');[...$('tbody').querySelectorAll('tr')].forEach((tr,i)=>{const cell=tr.querySelector('.name');if(cell)cell.textContent=filtered[i].name});$('mobileList').innerHTML=filtered.map(personHTML).join('');[...$('mobileList').querySelectorAll('.person')].forEach((el,i)=>{el.querySelector('.person-name').textContent=filtered[i].name});$('empty').style.display=filtered.length?'none':'block';$('empty').textContent=people.length?'Aucun résultat pour ce filtre.':'Importe les participants pour commencer la vérification.'}
+ function personHTML(p){const ok=isEligible(p);return '<div class="person"><div class="person-head"><span class="person-name"></span><span class="status '+(ok?'ok':'no')+'">'+(ok?'Conforme':'À vérifier')+'</span></div>'+(p.message?'<div class="note person-message"></div>':'')+'<div class="checks">'+criteria.map(c=>'<label><input class="check" type="checkbox" data-id="'+encodeURIComponent(p.id)+'" data-criterion="'+c+'" '+(p[c]?'checked':'')+'> '+labels[c]+'</label>').join('')+'</div></div>'}
+ function render(){const q=$('search').value.toLocaleLowerCase('fr').trim(),filter=$('filter').value;const filtered=people.filter(p=>(!q||p.name.toLocaleLowerCase('fr').includes(q))&&(filter==='all'||(filter==='eligible'?isEligible(p):!isEligible(p))));$('count').textContent=people.length;$('duplicates').textContent=duplicates;$('eligibleCount').textContent=people.filter(isEligible).length;$('readyCount').textContent=people.filter(isEligible).length;$('draw').disabled=people.filter(isEligible).length<3;$('tbody').innerHTML=filtered.map(p=>'<tr class="'+(isEligible(p)?'':'ineligible')+'"><td class="name"></td>'+criteria.map(c=>'<td class="center"><input class="check" type="checkbox" data-id="'+encodeURIComponent(p.id)+'" data-criterion="'+c+'" '+(p[c]?'checked':'')+' aria-label="'+labels[c]+'"></td>').join('')+'<td><span class="status '+(isEligible(p)?'ok':'no')+'">'+(isEligible(p)?'Conforme':'Incomplet')+'</span></td></tr>').join('');[...$('tbody').querySelectorAll('tr')].forEach((tr,i)=>{const cell=tr.querySelector('.name');if(cell)cell.textContent=filtered[i].name});$('mobileList').innerHTML=filtered.map(personHTML).join('');[...$('mobileList').querySelectorAll('.person')].forEach((el,i)=>{el.querySelector('.person-name').textContent=filtered[i].name;const msg=el.querySelector('.person-message');if(msg)msg.textContent=filtered[i].message});$('empty').style.display=filtered.length?'none':'block';$('empty').textContent=people.length?'Aucun résultat pour ce filtre.':'Importe les participants pour commencer la vérification.'}
  function handleChecks(e){const t=e.target;if(t.matches('input[data-criterion]'))setCriterion(decodeURIComponent(t.dataset.id),t.dataset.criterion,t.checked)}
  $('add').addEventListener('click',addPeople);$('clearInput').addEventListener('click',()=>$('entries').value='');$('entries').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')addPeople()});
  $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{$('entries').value=await f.text();addPeople()}catch(err){$('error').textContent='Impossible de lire ce fichier.'}e.target.value=''});
