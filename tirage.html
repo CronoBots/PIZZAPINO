@@ -25,15 +25,15 @@
 
 <section class="card">
   <div class="step"><span class="num">1</span><h2>Importer les participants</h2></div>
-  <p class="hint">Colle les participants ou un export TXT/CSV autorisé. Format conseillé : auteur;commentaire. Les auteurs sont extraits du fichier et le texte du commentaire sert à pré-détecter trois identifications.</p>
+  <p class="hint">Importe un fichier JSON ou CSV contenant les auteurs et les commentaires, ou colle les lignes. Formats pris en charge : JSON avec data[]/comments[] et champs from.name, author.name ou name ; CSV avec colonnes auteur/author/name et commentaire/message/text.</p>
   <textarea id="entries" class="field" placeholder="Auteur;commentaire&#10;Marie Dupont;Je participe @Julie @Paul @Léa"></textarea>
   <div class="row" style="margin-top:11px">
-    <label class="file">Importer TXT / CSV <input id="file" type="file" accept=".txt,.csv,text/plain,text/csv"></label>
+    <label class="file">Importer TXT / CSV <input id="file" type="file" accept=".txt,.csv,.json,text/plain,text/csv,application/json"></label>
     <button class="btn secondary" id="add" type="button">Ajouter à la liste</button>
     <button class="btn secondary" id="clearInput" type="button">Vider le texte</button>
   </div>
   <div class="stats"><div class="stat"><strong id="count">0</strong> participants importés</div><div class="stat"><strong id="duplicates">0</strong> doublons écartés</div><div class="stat"><strong id="eligibleCount">0</strong> conformes</div></div>
-  <p class="note">Les doublons de noms/pseudos sont fusionnés. Le fichier est traité directement dans ton navigateur, sans envoi à un serveur. Sans auteur dans le fichier, l’outil ne peut pas retrouver les participants.</p>
+  <p class="note">Les doublons de noms/pseudos sont fusionnés. Le fichier est traité dans ton navigateur, sans envoi à un serveur. Un JSON Graph API ne contenant que id/message/date, sans auteur, ne permet pas de retrouver les noms.</p>
   <div class="error" id="error" role="alert"></div>
 </section>
 
@@ -85,20 +85,49 @@
  const labels={like:'A aimé la publication',follow:'Suit la page',share:'A partagé',tags:'A identifié 3 personnes'};
  function key(s){return s.normalize('NFKC').toLocaleLowerCase('fr').replace(/^@/,'').replace(/\s+/g,' ').trim()}
  function parseRows(raw){
-   const lines=raw.replace(/^\uFEFF/,'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
-   const rows=[];
-   for(const line of lines){
-     if(/^(participant|nom|name|pseudo|username|utilisateur|author|from)[;,\t]/i.test(line))continue;
-     let cells;
-     if(line.includes(';')) cells=line.split(';');
-     else if(line.includes('\t')) cells=line.split('\t');
-     else if(line.includes(',')) cells=line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/);
-     else cells=[line];
-     cells=cells.map(s=>s.trim().replace(/^["']|["']$/g,'').trim());
-     const name=cells[0]||'';
-     const message=cells.length>1?cells.slice(1).join(' '):'';
-     if(name)rows.push({name,message});
+   const source=raw.trim();
+   if(!source)return [];
+   if(source[0]==='{'||source[0]==='['){
+     try{
+       const parsed=JSON.parse(source);
+       const list=Array.isArray(parsed)?parsed:(parsed.data||parsed.comments||parsed.results||[]);
+       if(!Array.isArray(list))return [];
+       return list.map(item=>{
+         const author=item.from||item.author||item.user||item.commenter||{};
+         const name=typeof author==='string'?author:(author.name||item.author_name||item.username||item.name||'');
+         const message=item.message||item.text||item.comment||'';
+         return {name:String(name).trim(),message:String(message).trim()};
+       }).filter(x=>x.name);
+     }catch(e){return [];}
    }
+   const lines=source.replace(/^\uFEFF/,'').split(/\r?\n/).filter(s=>s.trim());
+   if(!lines.length)return [];
+   function splitCSV(line,delimiter){
+     const out=[];let value='',quoted=false;
+     for(let i=0;i<line.length;i++){
+       const ch=line[i];
+       if(ch==='"'&&line[i+1]==='"'&&quoted){value+='"';i++;}
+       else if(ch==='"')quoted=!quoted;
+       else if(ch===delimiter&&!quoted){out.push(value.trim());value='';}
+       else value+=ch;
+     }
+     out.push(value.trim());return out;
+   }
+   const first=lines[0];
+   const delimiter=[',',';','\t'].sort((x,y)=>first.split(y).length-first.split(x).length)[0];
+   const header=splitCSV(first,delimiter).map(x=>x.toLowerCase().replace(/[\s_-]/g,''));
+   const authorKeys=['auteur','author','name','nom','username','commenter','from'];
+   const messageKeys=['commentaire','message','text','comment','contenu'];
+   const authorIndex=header.findIndex(x=>authorKeys.includes(x));
+   const messageIndex=header.findIndex(x=>messageKeys.includes(x));
+   const hasHeader=authorIndex>=0;
+   const rows=[];
+   (hasHeader?lines.slice(1):lines).forEach(line=>{
+     const cells=splitCSV(line,delimiter);
+     const name=hasHeader?cells[authorIndex]:(cells[0]||'');
+     const message=hasHeader&&messageIndex>=0?cells[messageIndex]:(cells.length>1?cells.slice(1).join(' '):'');
+     if(name&&name.trim())rows.push({name:name.trim(),message:(message||'').trim()});
+   });
    return rows;
  }
  function countTags(message){
