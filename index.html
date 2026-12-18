@@ -232,7 +232,7 @@
   <div class="wrap">
     <div class="hi-center">
       <div class="hi-top">
-        <a class="hi-evt" id="heroEvt" href="#evenement" hidden><b>Pino Winter</b> · 18, 19 et 20 décembre <span aria-hidden="true">→</span></a>
+        <a class="hi-evt" id="heroEvt" href="#evenement" hidden><i aria-hidden="true"></i><span>Pino Winter</span><span class="he-d">18 – 20 décembre</span></a>
         <span class="hi-cat">Restaurant italien · Nandrin</span>
         <h1 class="hi-brand">Pizzeria <b>Pino</b></h1>
         <p class="hi-sub">Pizza, pasta, basta</p>
@@ -258,21 +258,21 @@
      le script tant que la fête n'est pas finie — rien à retirer à la main. -->
 <section id="evenement" class="evt" aria-labelledby="evtTitre" hidden>
   <div class="wrap evt-in">
-    <a class="evt-affiche" href="https://www.facebook.com/events/1140689018570961/" target="_blank" rel="noopener" data-res="Événement" aria-label="Pino Winter : voir l’événement sur Facebook">
-      <img src="images/evenement/pino-winter-2026.webp" width="760" height="856" alt="Affiche du week-end de la Pino Winter, les 18, 19 et 20 décembre" loading="lazy" decoding="async">
-    </a>
+    <figure class="evt-photo">
+      <picture><source type="image/webp" srcset="images/winter/w-01.webp"><img src="images/winter/w-01.jpg" width="1170" height="757" alt="Service du champagne lors d’une soirée Pino Winter" loading="lazy" decoding="async"></picture>
+    </figure>
     <div class="evt-txt">
-      <p class="evt-sur" id="evtSur">Ce week-end</p>
+      <p class="evt-sur"><span id="evtSur">Événement</span></p>
       <h2 id="evtTitre">Pino <em>Winter</em></h2>
-      <p class="evt-lead">Chalet de Noël, musique, bulles et bonne humeur&nbsp;: trois jours de fête à la Pizzeria Pino.</p>
+      <p class="evt-lead">Chalet de Noël, musique et champagne&nbsp;: trois jours de fête à la Pizzeria Pino.</p>
       <ul class="evt-jours">
-        <li data-debut="2026-12-18T20:00:00+01:00" data-fin="2026-12-19T02:00:00+01:00"><span class="ej-jour">Vendredi <b>18 décembre</b></span><span class="ej-h">20h – 2h</span></li>
-        <li data-debut="2026-12-19T20:00:00+01:00" data-fin="2026-12-20T02:00:00+01:00"><span class="ej-jour">Samedi <b>19 décembre</b></span><span class="ej-h">20h – 2h</span></li>
-        <li data-debut="2026-12-20T14:00:00+01:00" data-fin="2026-12-20T21:00:00+01:00"><span class="ej-jour">Dimanche <b>20 décembre</b> · Guinguette</span><span class="ej-h">14h – 21h</span></li>
+        <li data-debut="2026-12-18T20:00:00+01:00" data-fin="2026-12-19T02:00:00+01:00"><span class="ej-jour">Vendredi</span><span class="ej-n">18</span><span class="ej-mois">décembre</span><span class="ej-h">20h – 2h</span><span class="ej-note">Soirée</span></li>
+        <li data-debut="2026-12-19T20:00:00+01:00" data-fin="2026-12-20T02:00:00+01:00"><span class="ej-jour">Samedi</span><span class="ej-n">19</span><span class="ej-mois">décembre</span><span class="ej-h">20h – 2h</span><span class="ej-note">Soirée</span></li>
+        <li data-debut="2026-12-20T14:00:00+01:00" data-fin="2026-12-20T21:00:00+01:00"><span class="ej-jour">Dimanche</span><span class="ej-n">20</span><span class="ej-mois">décembre</span><span class="ej-h">14h – 21h</span><span class="ej-note">Guinguette</span></li>
       </ul>
       <div class="evt-act">
-        <a class="evt-btn" href="https://www.facebook.com/events/1140689018570961/" target="_blank" rel="noopener" data-res="Événement">Voir l’événement sur Facebook <span aria-hidden="true">↗</span></a>
-        <span class="evt-lieu">Route du Condroz 131, Nandrin</span>
+        <a class="evt-btn" href="https://www.facebook.com/events/1140689018570961/" target="_blank" rel="noopener" data-res="Événement"><span>Voir l’événement</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <span class="evt-lieu">Route du Condroz 131 · Nandrin</span>
       </div>
     </div>
   </div>
@@ -298,9 +298,7 @@
     else if(suivant.d - now < 20 * 3600000) etiq = new Date(suivant.d).getHours() >= 18 ? 'Ce soir' : 'Aujourd’hui';
     if(etiq){
       suivant.l.classList.add('actuel');
-      var b = document.createElement('span'); b.className = 'ej-tag'; b.textContent = etiq;
-      suivant.l.querySelector('.ej-jour').appendChild(b);
-      if(sur) sur.textContent = etiq + ' à la Pizzeria Pino';
+      if(sur) sur.textContent = etiq;
     }
   }
   sec.hidden = false;
