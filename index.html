@@ -556,11 +556,11 @@
 
     <!-- Un onglet par réseau : un seul fil à l'écran, le choix reste au visiteur. -->
     <div class="rs-onglets reveal" style="--i:2" role="tablist" aria-label="Réseaux sociaux">
-      <button type="button" class="rs-onglet ig" role="tab" id="rsOngletIg" aria-controls="rsPanneauIg" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></button>
-      <button type="button" class="rs-onglet fb" role="tab" id="rsOngletFb" aria-controls="rsPanneauFb" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4V14h2.8v8z"/></svg><span>Facebook</span></button>
+      <button type="button" class="rs-onglet fb" role="tab" id="rsOngletFb" aria-controls="rsPanneauFb" aria-selected="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4V14h2.8v8z"/></svg><span>Facebook</span></button>
+      <button type="button" class="rs-onglet ig" role="tab" id="rsOngletIg" aria-controls="rsPanneauIg" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></button>
     </div>
 
-    <div class="rs-panneau" id="rsPanneauIg" role="tabpanel" aria-labelledby="rsOngletIg">
+    <div class="rs-panneau" id="rsPanneauIg" role="tabpanel" aria-labelledby="rsOngletIg" hidden>
     <!-- Fil Instagram — servi par notre serveur (route /instagram), photos
          recopiées chez nous : pas de cookie, pas d'accord à demander. -->
     <div class="ig-bloc" id="igBloc" hidden>
@@ -574,9 +574,9 @@
     </div>
 
     <!-- Fil Facebook — lu par notre service (fonction mesure, route /facebook),
-         qui interroge l'API de Facebook toutes les trois heures et recopie les
+         qui interroge l'API de Facebook toutes les heures et recopie les
          photos chez nous. Pas de cookie, pas d'accord à demander. -->
-    <div class="rs-panneau" id="rsPanneauFb" role="tabpanel" aria-labelledby="rsOngletFb" hidden>
+    <div class="rs-panneau" id="rsPanneauFb" role="tabpanel" aria-labelledby="rsOngletFb">
     <div class="fb-bloc" id="fbBloc" hidden>
       <div class="sf" id="fbFil" aria-label="Publications de la page Facebook de Pizzeria Pino"></div>
     </div>
