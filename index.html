@@ -259,12 +259,13 @@
 <section id="evenement" class="evt" aria-labelledby="evtTitre" hidden>
   <div class="wrap evt-in">
     <figure class="evt-photo">
-      <picture><source type="image/webp" srcset="images/winter/w-01.webp"><img src="images/winter/w-01.jpg" width="1170" height="757" alt="Service du champagne lors d’une soirée Pino Winter" loading="lazy" decoding="async"></picture>
+      <picture><source type="image/webp" srcset="images/winter26/p-01.webp"><img src="images/winter26/p-01.jpg" width="1600" height="1066" alt="Le chapiteau de la Pino Winter 2026, vendredi soir" loading="lazy" decoding="async"></picture>
+      <figcaption>Vendredi 18 décembre · Photo Tom Pazienza</figcaption>
     </figure>
     <div class="evt-txt">
       <p class="evt-sur"><span id="evtSur">Événement</span></p>
       <h2 id="evtTitre">Pino <em>Winter</em></h2>
-      <p class="evt-lead">Chalet de Noël, musique et champagne&nbsp;: trois jours de fête à la Pizzeria Pino.</p>
+      <p class="evt-lead">Chalet de Noël, musique et champagne&nbsp;: la fête a commencé vendredi et continue tout le week-end.</p>
       <ul class="evt-jours">
         <li data-debut="2026-12-18T20:00:00+01:00" data-fin="2026-12-19T02:00:00+01:00"><span class="ej-jour">Vendredi</span><span class="ej-n">18</span><span class="ej-mois">décembre</span><span class="ej-h">20h – 2h</span><span class="ej-note">Soirée</span></li>
         <li data-debut="2026-12-19T20:00:00+01:00" data-fin="2026-12-20T02:00:00+01:00"><span class="ej-jour">Samedi</span><span class="ej-n">19</span><span class="ej-mois">décembre</span><span class="ej-h">20h – 2h</span><span class="ej-note">Soirée</span></li>
@@ -272,6 +273,9 @@
       </ul>
       <div class="evt-act">
         <a class="evt-btn" href="https://www.facebook.com/events/1140689018570961/" target="_blank" rel="noopener" data-res="Événement"><span>Voir l’événement</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <a class="evt-lien" href="#galerie-winter">Voir les photos de vendredi <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="evt-pied">
         <span class="evt-lieu">Route du Condroz 131 · Nandrin</span>
       </div>
     </div>
@@ -303,6 +307,8 @@
   }
   sec.hidden = false;
   var puce = document.getElementById('heroEvt'); if(puce) puce.hidden = false;
+  // Ce rappel est plus bas dans la page : il n'existe pas encore à ce stade.
+  document.addEventListener('DOMContentLoaded', function(){ var suite = document.getElementById('winSuite'); if(suite) suite.hidden = false; });
 })();
 </script>
 
@@ -645,8 +651,22 @@
 <section id="galerie-winter" class="winter center">
   <div class="wrap">
     <p class="eyebrow reveal">Nos soirées</p>
-    <h2 class="reveal" style="--i:1">Pino Winter <em>2K25</em></h2>
-    <p class="lead reveal" style="--i:2">À la Pizzeria Pino, on sait aussi faire la fête&nbsp;: retour en images sur notre soirée d’hiver — bulles, sourires et bonne humeur. <a href="#instagram">Suivez nos réseaux</a> pour ne pas manquer la prochaine.</p>
+    <h2 class="reveal" style="--i:1">Pino Winter <em>2026</em></h2>
+    <p class="lead reveal" style="--i:2">Chalet de Noël, musique et champagne&nbsp;: les premières images du week-end Pino Winter 2026.</p>
+    <p class="win-suite" id="winSuite" hidden><a href="#evenement">La fête continue — le programme <span aria-hidden="true">→</span></a></p>
+    <div class="win-grid win-26 reveal" data-gallery="winter26" data-lb-title="Pino Winter 2026" data-lb-sub="Photo : Tom Pazienza">
+      <button type="button" class="win-item reveal win-wide" data-full="images/winter26/p-01.jpg" aria-label="Agrandir une photo — Pino Winter 2026"><picture><source type="image/webp" srcset="images/winter26/p-01.webp"><img loading="lazy" decoding="async" width="1600" height="1066" src="images/winter26/p-01.jpg" alt="Le chapiteau de la Pino Winter 2026, vendredi soir"></picture></button>
+      <button type="button" class="win-item reveal" data-full="images/winter26/p-02.jpg" aria-label="Agrandir une photo — Pino Winter 2026"><picture><source type="image/webp" srcset="images/winter26/p-02.webp"><img loading="lazy" decoding="async" width="1066" height="1600" src="images/winter26/p-02.jpg" alt="Ambiance de fête à la Pino Winter 2026"></picture></button>
+      <button type="button" class="win-item reveal" data-full="images/winter26/p-03.jpg" aria-label="Agrandir une photo — Pino Winter 2026"><picture><source type="image/webp" srcset="images/winter26/p-03.webp"><img loading="lazy" decoding="async" width="1066" height="1600" src="images/winter26/p-03.jpg" alt="Sourires autour du champagne à la Pino Winter 2026"></picture></button>
+      <button type="button" class="win-item reveal" data-full="images/winter26/p-04.jpg" aria-label="Agrandir une photo — Pino Winter 2026"><picture><source type="image/webp" srcset="images/winter26/p-04.webp"><img loading="lazy" decoding="async" width="1066" height="1600" src="images/winter26/p-04.jpg" alt="Sur la piste de la Pino Winter 2026"></picture></button>
+    </div>
+    <p class="win-credit reveal">
+      <span class="wc-cam"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+      Photographies <strong>Tom Pazienza</strong>
+    </p>
+
+    <h3 class="win-h3 reveal">Pino Winter <em>2K25</em></h3>
+    <p class="lead reveal">Retour en images sur l’édition précédente — bulles, sourires et bonne humeur. <a href="#instagram">Suivez nos réseaux</a> pour ne pas manquer la prochaine.</p>
     <div class="win-grid reveal" data-gallery="winter" data-lb-title="Pino Winter 2K25" data-lb-sub="Photo : Nicolas Darimont">
       <button type="button" class="win-item reveal win-lg" data-full="images/winter/w-01.jpg" aria-label="Agrandir une photo — Pino Winter 2K25"><picture><source type="image/webp" srcset="images/winter/w-01.webp"><img loading="lazy" decoding="async" width="1280" height="828" src="images/winter/w-01.jpg" alt="Soirée Pino Winter 2K25 au Restaurant Pizzeria Pino"></picture></button>
       <button type="button" class="win-item reveal" data-full="images/winter/w-02.jpg" aria-label="Agrandir une photo — Pino Winter 2K25"><picture><source type="image/webp" srcset="images/winter/w-02.webp"><img loading="lazy" decoding="async" width="1280" height="828" src="images/winter/w-02.jpg" alt="Soirée Pino Winter 2K25 au Restaurant Pizzeria Pino"></picture></button>
