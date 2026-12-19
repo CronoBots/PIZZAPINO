@@ -3,13 +3,13 @@
    — les pages doivent être fraîches : réseau d'abord, cache en secours ;
    — polices, photos et icônes ne changent jamais sans changer de nom :
      cache d'abord, zéro attente réseau, et rafraîchissement en arrière-plan. */
-var CACHE = 'pino-v357';
+var CACHE = 'pino-v358';
 var CORE = [
   './', './index.html', './legal.html', './manifest.webmanifest',
   /* Le style vit dans son propre fichier. Sans lui dans cette liste, une page
      servie du cache hors ligne arriverait sans habillage — du texte nu sur
      fond blanc. */
-  './styles.css?v=357', /* même numéro que dans index.html */
+  './styles.css?v=358', /* même numéro que dans index.html */
   './icons/icon-512.png?v=2', './icons/icon-maskable-512.png?v=2', './icons/apple-touch-icon.png?v=2',
   './favicon.ico?v=3', './icons/favicon-48.png?v=3', './icons/favicon-96.png?v=3', './icons/favicon-192.png?v=3',
   './icons/pino-logo.webp', './icons/pino-logo.png',

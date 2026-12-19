@@ -2280,6 +2280,7 @@ html:not(.app-mode) #carte .menu-tabs{background:rgba(13,9,6,.86);-webkit-backdr
   @media(max-width:860px){
     .evt-in{grid-template-columns:1fr;grid-template-areas:"tete" "mos" "prog";row-gap:28px}
     .evt-tete,.evt-prog{text-align:center}
+    .evt h2{font-size:clamp(2.1rem,10.4vw,3.4rem);white-space:nowrap}
     .evt-sur::after{content:"";width:36px;height:1px;background:currentColor;opacity:.6}
     .evt-lead{margin-left:auto;margin-right:auto}
     .evt-mos{gap:8px}
