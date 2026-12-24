@@ -175,7 +175,7 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/oswald-normal-400.woff2" crossorigin>
 <!-- Le ?v= suit le numéro de CACHE de sw.js : à chaque mise en ligne, la page
      réclame une feuille de style neuve au lieu d'une copie gardée par le navigateur. -->
-<link rel="stylesheet" href="styles.css?v=358">
+<link rel="stylesheet" href="styles.css?v=359">
 </head>
 <body>
 <!-- ÉCRAN DE LANCEMENT (PWA) : logo en fondu -->
@@ -3551,5 +3551,51 @@ pinoFil({ bloc: 'igBloc', fil: 'igFil', route: '/instagram', reseau: 'Instagram'
 </script>
 
 <div class="pino-organisateur" style="text-align:center;padding:12px 10px 18px;font:11px/1.4 system-ui,sans-serif;opacity:.48"><a href="/tirage.html" rel="nofollow" style="color:inherit;text-decoration:none">Espace organisateur</a></div>
+<!-- Vœux de Noël : une carte façon notification, les 24 et 25 décembre,
+     une fois par jour et par appareil. Elle revient d'elle-même chaque année. -->
+<div class="vx" id="voeux" role="status" aria-live="polite" hidden>
+  <img class="vx-ico" src="icons/favicon-96.png?v=3" width="40" height="40" alt="">
+  <div class="vx-txt">
+    <p class="vx-app"><span>Pizzeria Pino</span><span class="vx-quand">maintenant</span></p>
+    <p class="vx-titre">Joyeux Noël 🎄</p>
+    <p class="vx-msg">Toute l’équipe de la Pizzeria Pino vous souhaite de très belles fêtes.</p>
+  </div>
+  <button type="button" class="vx-x" aria-label="Fermer le message">×</button>
+</div>
+<script>
+(function(){
+  var el = document.getElementById('voeux'); if(!el) return;
+  var force = /[?&]noel=1\b/.test(location.search), jour = '';
+  try{
+    // La date qui compte est celle du restaurant, pas celle du téléphone.
+    var p = new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/Brussels', year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(new Date());
+    var o = {}; p.forEach(function(x){ o[x.type] = x.value; });
+    if(o.month === '12' && (o.day === '24' || o.day === '25')) jour = o.year + '-12-' + o.day;
+  }catch(e){}
+  if(!jour && !force) return;
+  if(location.hash === '#installer') return;             // pas par-dessus le guide d'installation
+  var CLE = 'pino-voeux';
+  if(!force){ try{ if(localStorage.getItem(CLE) === jour) return; }catch(e){} }
+  var minuteur;
+  function ferme(){
+    clearTimeout(minuteur);
+    el.classList.remove('vu');
+    setTimeout(function(){ el.hidden = true; }, 450);
+  }
+  function ouvre(){
+    el.hidden = false;
+    void el.offsetWidth;                                  // laisse la carte partir de sa position de départ
+    el.classList.add('vu');
+    try{ localStorage.setItem(CLE, jour); }catch(e){}
+    minuteur = setTimeout(ferme, 9000);
+  }
+  el.addEventListener('click', ferme);
+  var y0 = null;
+  el.addEventListener('touchstart', function(e){ y0 = e.touches[0].clientY; }, { passive:true });
+  el.addEventListener('touchmove', function(e){ if(y0 != null && y0 - e.touches[0].clientY > 24){ y0 = null; ferme(); } }, { passive:true });
+  function lance(){ setTimeout(ouvre, 2600); }             // après l'écran de démarrage de l'app
+  if(document.readyState === 'complete') lance(); else window.addEventListener('load', lance);
+})();
+</script>
 </body>
 </html>
