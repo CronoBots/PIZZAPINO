@@ -175,7 +175,7 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/oswald-normal-400.woff2" crossorigin>
 <!-- Le ?v= suit le numéro de CACHE de sw.js : à chaque mise en ligne, la page
      réclame une feuille de style neuve au lieu d'une copie gardée par le navigateur. -->
-<link rel="stylesheet" href="styles.css?v=359">
+<link rel="stylesheet" href="styles.css?v=360">
 </head>
 <body>
 <!-- ÉCRAN DE LANCEMENT (PWA) : logo en fondu -->
@@ -725,6 +725,7 @@
     <div class="infos-stack">
       <div class="hours-block reveal" style="--i:1">
         <h3 class="ic-head">Horaires</h3>
+        <p class="hr-except" id="hrExcept" hidden>Fermeture exceptionnelle les <b>31 décembre</b> et <b>1er janvier</b>. Réouverture le 2 janvier.</p>
         <ul class="hours" id="hoursList">
           <li data-days="1"><span class="day">Lundi</span><span class="hrs"><span class="svc"><b class="sl">Midi</b><span class="nb">12h–14h</span></span><span class="svc"><b class="sl">Soir</b><span class="nb">17h–21h30</span></span></span></li>
           <li data-days="2"><span class="day">Mardi</span><span class="hrs"><span class="svc"><b class="sl">Midi</b><span class="nb">12h–14h</span></span><span class="svc"><b class="sl">Soir</b><span class="nb">17h–21h30</span></span></span></li>
@@ -1276,6 +1277,13 @@
     var now = new Date();
     var day = now.getDay();
     var mins = now.getHours()*60 + now.getMinutes();
+    /* Fermetures exceptionnelles (AAAA-MM-JJ) : ces jours-là, aucun créneau. */
+    var FERMETURES = ["2026-12-31", "2027-01-01"];
+    function cle(d){ return d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2); }
+    var fermeExc = FERMETURES.indexOf(cle(now)) > -1;
+    if(fermeExc) schedule[day] = [];
+    var demain = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1);
+    var demainFerme = FERMETURES.indexOf(cle(demain)) > -1;
     var open = false, nextOpen = null;
     (schedule[day]||[]).forEach(function(s){ if(mins>=s[0] && mins<s[1]) open = true; });
     // prochaine ouverture aujourd'hui
@@ -1329,15 +1337,16 @@
     var cmStatus = document.getElementById("cmStatus");
     if(cmStatus){
       if(open){ cmStatus.className = "cm-status open"; cmStatus.innerHTML = '<span class="dot-live open"></span>Ouvert maintenant'; }
-      else { cmStatus.className = "cm-status closed"; cmStatus.innerHTML = '<span class="dot-live closed"></span>' + (nextOpen!==null ? "Fermé · ouvre à "+hhmm(nextOpen) : "Fermé · rouvre demain à "+hhmm((schedule[(day+1)%7]||[[720]])[0][0])); }
+      else { cmStatus.className = "cm-status closed"; cmStatus.innerHTML = '<span class="dot-live closed"></span>' + (nextOpen!==null ? "Fermé · ouvre à "+hhmm(nextOpen) : (demainFerme ? "Fermé" : "Fermé · rouvre demain à "+hhmm((schedule[(day+1)%7]||[[720]])[0][0]))); }
     }
     // horaires du jour dans le pop-up
     var cmJour = document.getElementById("cmJour");
-    if(cmJour) cmJour.textContent = "Aujourd’hui\u00a0: " + (schedule[day]||[]).map(function(s){ return hhmm(s[0]) + "–" + hhmm(s[1]); }).join(" · ");
+    if(cmJour && fermeExc) cmJour.textContent = "Aujourd’hui\u00a0: fermeture exceptionnelle";
+    else if(cmJour) cmJour.textContent = "Aujourd’hui\u00a0: " + (schedule[day]||[]).map(function(s){ return hhmm(s[0]) + "–" + hhmm(s[1]); }).join(" · ");
     // surligner la ligne d'horaire du jour (accent doré) + créneau en cours en vert
     document.querySelectorAll("#hoursList li").forEach(function(li){
       var days = (li.getAttribute("data-days")||"").split(",");
-      if(days.indexOf(String(day))>-1){
+      if(days.indexOf(String(day))>-1 && !fermeExc){
         li.classList.add("today");
         var svcs = li.querySelectorAll(".svc");
         (schedule[day]||[]).forEach(function(s, i){
@@ -1345,6 +1354,9 @@
         });
       }
     });
+    // rappel de la fermeture sous les horaires, jusqu'au dernier jour concerné
+    var hx = document.getElementById("hrExcept");
+    if(hx && cle(now) <= FERMETURES[FERMETURES.length-1]) hx.hidden = false;
   })();
 
   /* ---- Vidéo : chargement + lecture différés (uniquement à l'écran) ---- */
@@ -3551,31 +3563,45 @@ pinoFil({ bloc: 'igBloc', fil: 'igFil', route: '/instagram', reseau: 'Instagram'
 </script>
 
 <div class="pino-organisateur" style="text-align:center;padding:12px 10px 18px;font:11px/1.4 system-ui,sans-serif;opacity:.48"><a href="/tirage.html" rel="nofollow" style="color:inherit;text-decoration:none">Espace organisateur</a></div>
-<!-- Vœux de Noël : une carte façon notification, les 24 et 25 décembre,
-     une fois par jour et par appareil. Elle revient d'elle-même chaque année. -->
+<!-- Messages du moment, en carte façon notification : vœux de Noël (24-25 déc.,
+     chaque année) et fermeture des 31 déc. et 1er janv. Une fois par jour et par appareil. -->
 <div class="vx" id="voeux" role="status" aria-live="polite" hidden>
   <img class="vx-ico" src="icons/favicon-96.png?v=3" width="40" height="40" alt="">
   <div class="vx-txt">
     <p class="vx-app"><span>Pizzeria Pino</span><span class="vx-quand">maintenant</span></p>
-    <p class="vx-titre">Joyeux Noël 🎄</p>
-    <p class="vx-msg">Toute l’équipe de la Pizzeria Pino vous souhaite de très belles fêtes.</p>
+    <p class="vx-titre" id="vxTitre"></p>
+    <p class="vx-msg" id="vxMsg"></p>
   </div>
   <button type="button" class="vx-x" aria-label="Fermer le message">×</button>
 </div>
 <script>
 (function(){
   var el = document.getElementById('voeux'); if(!el) return;
-  var force = /[?&]noel=1\b/.test(location.search), jour = '';
+  var q = location.search, jour = '';
   try{
     // La date qui compte est celle du restaurant, pas celle du téléphone.
     var p = new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/Brussels', year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(new Date());
     var o = {}; p.forEach(function(x){ o[x.type] = x.value; });
-    if(o.month === '12' && (o.day === '24' || o.day === '25')) jour = o.year + '-12-' + o.day;
+    jour = o.year + '-' + o.month + '-' + o.day;
   }catch(e){}
-  if(!jour && !force) return;
+  var NOEL = ['Joyeux Noël 🎄', 'Toute l’équipe de la Pizzeria Pino vous souhaite de très belles fêtes.'];
+  var AVANT = ['Fermeture exceptionnelle', 'La pizzeria sera fermée les 31 décembre et 1er janvier. On se retrouve dès le 2 janvier !'];
+  var FERME = ['Fermé aujourd’hui', 'Fermeture exceptionnelle les 31 décembre et 1er janvier. On se retrouve dès le 2 janvier — bonne année 2027 !'];
+  var m = null, force = true;
+  if(/[?&]noel=1\b/.test(q)) m = NOEL;
+  else if(/[?&]fermeture=1\b/.test(q)) m = AVANT;
+  else {
+    force = false;
+    if(/-12-2[45]$/.test(jour)) m = NOEL;
+    else if(jour >= '2026-12-26' && jour <= '2026-12-30') m = AVANT;
+    else if(jour === '2026-12-31' || jour === '2027-01-01') m = FERME;
+  }
+  if(!m) return;
   if(location.hash === '#installer') return;             // pas par-dessus le guide d'installation
   var CLE = 'pino-voeux';
   if(!force){ try{ if(localStorage.getItem(CLE) === jour) return; }catch(e){} }
+  document.getElementById('vxTitre').textContent = m[0];
+  document.getElementById('vxMsg').textContent = m[1];
   var minuteur;
   function ferme(){
     clearTimeout(minuteur);
@@ -3586,8 +3612,8 @@ pinoFil({ bloc: 'igBloc', fil: 'igFil', route: '/instagram', reseau: 'Instagram'
     el.hidden = false;
     void el.offsetWidth;                                  // laisse la carte partir de sa position de départ
     el.classList.add('vu');
-    try{ localStorage.setItem(CLE, jour); }catch(e){}
-    minuteur = setTimeout(ferme, 9000);
+    if(!force){ try{ localStorage.setItem(CLE, jour); }catch(e){} }
+    minuteur = setTimeout(ferme, 11000);
   }
   el.addEventListener('click', ferme);
   var y0 = null;
