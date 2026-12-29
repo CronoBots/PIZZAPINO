@@ -175,7 +175,7 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/oswald-normal-400.woff2" crossorigin>
 <!-- Le ?v= suit le numéro de CACHE de sw.js : à chaque mise en ligne, la page
      réclame une feuille de style neuve au lieu d'une copie gardée par le navigateur. -->
-<link rel="stylesheet" href="styles.css?v=360">
+<link rel="stylesheet" href="styles.css?v=361">
 </head>
 <body>
 <!-- ÉCRAN DE LANCEMENT (PWA) : logo en fondu -->
@@ -3566,13 +3566,12 @@ pinoFil({ bloc: 'igBloc', fil: 'igFil', route: '/instagram', reseau: 'Instagram'
 <!-- Messages du moment, en carte façon notification : vœux de Noël (24-25 déc.,
      chaque année) et fermeture des 31 déc. et 1er janv. Une fois par jour et par appareil. -->
 <div class="vx" id="voeux" role="status" aria-live="polite" hidden>
-  <img class="vx-ico" src="icons/favicon-96.png?v=3" width="40" height="40" alt="">
-  <div class="vx-txt">
-    <p class="vx-app"><span>Pizzeria Pino</span><span class="vx-quand">maintenant</span></p>
-    <p class="vx-titre" id="vxTitre"></p>
-    <p class="vx-msg" id="vxMsg"></p>
-  </div>
-  <button type="button" class="vx-x" aria-label="Fermer le message">×</button>
+  <p class="vx-sur"><i aria-hidden="true"></i><span id="vxSur">Pizzeria Pino</span></p>
+  <p class="vx-titre" id="vxTitre"></p>
+  <p class="vx-msg" id="vxMsg"></p>
+  <a class="vx-lien" id="vxLien" href="#infos" hidden>Voir les horaires <span aria-hidden="true">→</span></a>
+  <button type="button" class="vx-x" aria-label="Fermer le message"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <span class="vx-temps" aria-hidden="true"></span>
 </div>
 <script>
 (function(){
@@ -3584,9 +3583,10 @@ pinoFil({ bloc: 'igBloc', fil: 'igFil', route: '/instagram', reseau: 'Instagram'
     var o = {}; p.forEach(function(x){ o[x.type] = x.value; });
     jour = o.year + '-' + o.month + '-' + o.day;
   }catch(e){}
-  var NOEL = ['Joyeux Noël 🎄', 'Toute l’équipe de la Pizzeria Pino vous souhaite de très belles fêtes.'];
-  var AVANT = ['Fermeture exceptionnelle', 'La pizzeria sera fermée les 31 décembre et 1er janvier. On se retrouve dès le 2 janvier !'];
-  var FERME = ['Fermé aujourd’hui', 'Fermeture exceptionnelle les 31 décembre et 1er janvier. On se retrouve dès le 2 janvier — bonne année 2027 !'];
+  // [sur-titre, titre, message, lien vers les horaires ?]
+  var NOEL = ['Pizzeria Pino', 'Joyeux Noël', 'Toute l’équipe vous souhaite de très belles fêtes.', false];
+  var AVANT = ['Information', 'Fermeture exceptionnelle', 'La pizzeria sera fermée les 31 décembre et 1er janvier. Réouverture le 2 janvier.', true];
+  var FERME = ['Information', 'Fermé aujourd’hui', 'Fermeture exceptionnelle les 31 décembre et 1er janvier. Réouverture le 2 janvier. Bonne année 2027 !', true];
   var m = null, force = true;
   if(/[?&]noel=1\b/.test(q)) m = NOEL;
   else if(/[?&]fermeture=1\b/.test(q)) m = AVANT;
@@ -3600,8 +3600,10 @@ pinoFil({ bloc: 'igBloc', fil: 'igFil', route: '/instagram', reseau: 'Instagram'
   if(location.hash === '#installer') return;             // pas par-dessus le guide d'installation
   var CLE = 'pino-voeux';
   if(!force){ try{ if(localStorage.getItem(CLE) === jour) return; }catch(e){} }
-  document.getElementById('vxTitre').textContent = m[0];
-  document.getElementById('vxMsg').textContent = m[1];
+  document.getElementById('vxSur').textContent = m[0];
+  document.getElementById('vxTitre').textContent = m[1];
+  document.getElementById('vxMsg').textContent = m[2];
+  document.getElementById('vxLien').hidden = !m[3];
   var minuteur;
   function ferme(){
     clearTimeout(minuteur);
@@ -3615,7 +3617,8 @@ pinoFil({ bloc: 'igBloc', fil: 'igFil', route: '/instagram', reseau: 'Instagram'
     if(!force){ try{ localStorage.setItem(CLE, jour); }catch(e){} }
     minuteur = setTimeout(ferme, 11000);
   }
-  el.addEventListener('click', ferme);
+  el.querySelector('.vx-x').addEventListener('click', ferme);
+  el.querySelector('.vx-lien').addEventListener('click', ferme);
   var y0 = null;
   el.addEventListener('touchstart', function(e){ y0 = e.touches[0].clientY; }, { passive:true });
   el.addEventListener('touchmove', function(e){ if(y0 != null && y0 - e.touches[0].clientY > 24){ y0 = null; ferme(); } }, { passive:true });
